@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Додати гравця</title></head>
+<body>
+    <h1>Новий гравець УПЛ</h1>
+    <form th:action="@{/players/save}" th:object="${player}" method="POST">
+        <label>Клуб:</label><br>
+        <input type="text" th:field="*{club}" placeholder="Наприклад: Dynamo" required /><br><br>
+        
+        <label>Амплуа:</label><br>
+        <input type="text" th:field="*{position}" placeholder="Наприклад: Forward" required /><br><br>
+        
+        <label>Ім'я:</label><br>
+        <input type="text" th:field="*{name}" placeholder="Ім'я" required /><br><br>
+
+        <label>Прізвище:</label><br>
+        <input type="text" th:field="*{last_name}" placeholder="Прізвище" required /><br><br>
+        
+        <button type="submit">Зберегти</button>
+    </form>
+</body>
+</html>

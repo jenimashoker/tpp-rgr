@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Редагувати гравця</title></head>
+<body>
+    <h1>Редагувати дані</h1>
+    <form th:action="@{/players/update/{id}(id=${player.id})}" th:object="${player}" method="POST">
+        <label>Клуб:</label><br>
+        <input type="text" th:field="*{club}" /><br><br>
+        
+        <label>Амплуа:</label><br>
+        <input type="text" th:field="*{position}" /><br><br>
+        
+        <label>Ім'я:</label><br>
+        <input type="text" th:field="*{name}" /><br><br>
+        
+        <label>Прізвище:</label><br>
+        <input type="text" th:field="*{last_name}" /><br><br>
+        
+        <button type="submit">Оновити</button>
+    </form>
+</body>
+</html>
